@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crazy Minds – A little space for big ideas.</title>
+  <meta name="description" content="A private, minimal idea-sharing space for a circle of friends.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Simple Header -->
+    <header class="site-header ideaspace-column">
+      <div class="brand-row">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1 class="site-title">Crazy Minds <span class="site-title-sep" aria-hidden="true">–</span> <span class="site-tagline">A little space for big ideas.</span></h1>
+      </div>
+    </header>
+
+    <main class="site-main ideaspace-column">
+      <!-- Global Error / Setup Notice -->
+      <div id="app-error" class="alert-banner" role="alert" hidden>
+        <span id="app-error-text"></span>
+      </div>
+
+      <!-- Idea Submission Form -->
+      <section aria-label="Share an idea">
+        <form id="idea-form" class="card form-card" novalidate>
+          <div class="field-group">
+            <label for="author-name" class="field-label">Name</label>
+            <input
+              id="author-name"
+              name="name"
+              type="text"
+              required
+              maxlength="80"
+              autocomplete="name"
+              placeholder="Your name"
+              class="field-input"
+              aria-describedby="author-name-error"
+            >
+            <p id="author-name-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field-group">
+            <label for="idea-text" class="field-label">Your Idea</label>
+            <textarea
+              id="idea-text"
+              name="idea"
+              rows="4"
+              required
+              maxlength="2000"
+              placeholder="What do you want to build or explore?"
+              class="field-input field-textarea"
+              aria-describedby="idea-text-error"
+            ></textarea>
+            <p id="idea-text-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="form-footer">
+            <div class="status-slot">
+              <div id="post-confirmation" class="toast-success animate-enter" role="status" aria-live="polite" hidden>
+                <svg class="toast-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                <span id="post-confirmation-text">Idea posted.</span>
+              </div>
+            </div>
+
+            <button id="post-button" type="submit" class="btn btn-primary">
+              <span id="post-button-label">Post Idea</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Shared Live Idea Feed -->
+      <section aria-label="Shared ideas" class="feed-section">
+        <div id="loading-state" class="card empty-card" aria-live="polite">
+          <p class="empty-title">Loading ideas…</p>
+        </div>
+
+        <div id="idea-feed" class="idea-feed" aria-live="polite"></div>
+
+        <div id="empty-state" class="card empty-card" hidden>
+          <p class="empty-title">Nothing here yet</p>
+          <p class="empty-subtitle">Be the first one to drop an idea above.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Interest Confirmation & Warning Popup -->
+  <div id="interest-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="interest-modal-title" hidden>
+    <div class="modal-card animate-enter">
+      <!-- Step 1: Interest Confirmation -->
+      <div id="interest-step-ask" class="modal-step">
+        <div class="modal-body">
+          <h2 id="interest-modal-title" class="modal-title">Are you genuinely interested in working on this idea?</h2>
+          <p class="modal-subtitle">Let everyone know if you want to team up and build it, or if you're just putting the thought out there.</p>
+        </div>
+
+        <div class="modal-actions">
+          <button id="option-idea-only-btn" type="button" class="btn btn-secondary">
+            Just sharing an idea
+          </button>
+          <button id="option-interested-btn" type="button" class="btn btn-primary">
+            Yes, I'm interested!
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Team Removal Warning -->
+      <div id="interest-step-warning" class="modal-step" hidden>
+        <div class="warning-row">
+          <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+          </svg>
+          <div class="modal-body">
+            <h2 id="warning-modal-title" class="modal-title">Warning: Removal from team</h2>
+            <p class="modal-subtitle">Crazy Minds is for friends who actually want to build together. If you aren't interested in participating, you risk being removed from the team.</p>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="warning-keep-idea-only-btn" type="button" class="btn btn-secondary">
+            Keep as Idea only
+          </button>
+          <button id="warning-interested-btn" type="button" class="btn btn-primary">
+            Actually, I'm interested!
+          </button>
+        </div>
+      </div>
+
+      <div id="modal-error" class="field-error" role="alert" hidden></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

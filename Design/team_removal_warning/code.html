@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Removal Warning — Crazy Brains</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8F8F7',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1A1A',
+        'on-surface-muted': '#6B7280',
+        'border': '#E5E7EB',
+        'border-hover': '#D1D5DB',
+        'accent': '#5B5BD6',
+        'accent-hover': '#4E4EC9',
+        'on-accent': '#FFFFFF',
+        'accent-tint': '#F2EFFF',
+        'on-accent-tint': '#3533B0',
+        'success': '#166534',
+        'success-surface': '#F0FDF4',
+        'success-border': '#BBF7D0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .ideaspace-column {
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col px-lg sm:px-xl py-xl sm:py-2xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Header -->
+    <header class="ideaspace-column flex items-center pb-2xl sm:pb-3xl">
+      <a href="../ideaspace-board/IdeaSpace.html" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+        <span class="inline-block w-sm h-sm rounded-full bg-accent" aria-hidden="true"></span>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Crazy Brains</span>
+      </a>
+    </header>
+
+    <main class="ideaspace-column flex-1 flex flex-col justify-center pb-4xl">
+      <section aria-labelledby="warning-heading">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md border border-border bg-surface p-xl sm:p-2xl flex flex-col gap-xl">
+          <div class="flex flex-col gap-md">
+            <div class="inline-flex items-center gap-sm text-accent">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-accent">Team commitment check</span>
+            </div>
+
+            <h1 id="warning-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface text-balance">Warning: Removal from team</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">Crazy Brains is for friends who actually want to build the final-year project together. If you&#39;re not interested in participating, you risk being removed from the team.</p>
+          </div>
+
+          <div class="rounded border border-border bg-background p-lg flex flex-col gap-sm">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">What staying on the team means</h2>
+            <ul class="flex flex-col gap-sm font-body text-body-md text-on-surface-muted">
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-title-sm text-accent shrink-0 pt-xs" aria-hidden="true">check</span>
+                <span data-design-text-token="body-md">Only pitch ideas you&#39;re genuinely excited to help build.</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-title-sm text-accent shrink-0 pt-xs" aria-hidden="true">check</span>
+                <span data-design-text-token="body-md">Show up for group brainstorms and follow through on what we pick.</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-title-sm text-accent shrink-0 pt-xs" aria-hidden="true">check</span>
+                <span data-design-text-token="body-md">If your plans changed, step back early so the rest of the group can plan cleanly.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div id="step-back-notice" hidden role="status" aria-live="polite" class="rounded border border-border bg-background p-lg">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Got it—let the group know in chat so everyone can plan ahead.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-sm pt-xs">
+            <button id="step-back-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center rounded border border-border bg-surface px-lg py-sm font-label text-label-lg text-on-surface transition-colors duration-state-change ease-state-change hover:border-border-hover hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Step back from team</span>
+            </button>
+            <a href="../ideaspace-board/IdeaSpace.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded bg-accent px-lg py-sm font-label text-label-lg text-on-accent transition-colors duration-state-change ease-state-change hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">I&#39;m committed, go back</span>
+            </a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var stepBackBtn = document.getElementById('step-back-btn');
+      var noticeEl = document.getElementById('step-back-notice');
+      if (stepBackBtn && noticeEl) {
+        stepBackBtn.addEventListener('click', function () {
+          noticeEl.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

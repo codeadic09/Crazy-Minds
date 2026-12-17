@@ -1,0 +1,513 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crazy Brains — Final-Year Project Brainstorm</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8F8F7',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1A1A',
+        'on-surface-muted': '#6B7280',
+        'border': '#E5E7EB',
+        'border-hover': '#D1D5DB',
+        'accent': '#5B5BD6',
+        'accent-hover': '#4E4EC9',
+        'on-accent': '#FFFFFF',
+        'accent-tint': '#F2EFFF',
+        'on-accent-tint': '#3533B0',
+        'success': '#166534',
+        'success-surface': '#F0FDF4',
+        'success-border': '#BBF7D0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .ideaspace-column {
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .idea-card-hover {
+      transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+    }
+    .idea-card-hover:hover {
+      box-shadow: 0 1px 2px rgba(26, 26, 26, 0.04);
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-enter {
+      animation: fadeSlideIn 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col px-lg sm:px-xl py-xl sm:py-2xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Header -->
+    <header class="ideaspace-column flex items-center pb-2xl sm:pb-3xl">
+      <div class="inline-flex items-center gap-sm">
+        <span class="inline-block w-sm h-sm rounded-full bg-accent" aria-hidden="true"></span>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Crazy Brains</span>
+      </div>
+    </header>
+
+    <main class="ideaspace-column flex-1 flex flex-col gap-2xl sm:gap-3xl pb-4xl">
+
+      <!-- Hero Section -->
+      <section aria-labelledby="hero-heading" class="flex flex-col gap-md">
+        <p data-design-text-token="label-lg" class="font-label text-label-lg text-accent">Explore ML. Build Agents. Create with Generative AI.</p>
+        <h1 id="hero-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface text-balance">Have an idea? Put it out there.</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">Share experimental concepts, real-world problems, or wild AI ideas—from LLMs, autonomous agents, and multi-agent systems to computer vision, NLP, and edge AI. No rigid categories—just drop what you&#39;re excited to build and find teammates.</p>
+      </section>
+
+      <!-- Project Theme & Scope -->
+      <section aria-labelledby="scope-heading" class="border-y border-border py-xl flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <h2 id="scope-heading" data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Project Theme &amp; Scope</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">Open to unconventional concepts, real-world problems, and experimental builds across:</p>
+        </div>
+
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-xl gap-y-xs font-body text-body-md text-on-surface">
+          <li class="flex items-start gap-xs">
+            <span class="material-symbols-outlined text-title-sm text-accent shrink-0 pt-xs" aria-hidden="true">arrow_right</span>
+            <span data-design-text-token="body-md">Machine Learning (ML)</span>
+          </li>
+          <li class="flex items-start gap-xs">
+            <span class="material-symbols-outlined text-title-sm text-accent shrink-0 pt-xs" aria-hidden="true">arrow_right</span>
+            <span data-design-text-token="body-md">Agentic AI &amp; Autonomous Agents</span>
+          </li>
+          <li class="flex items-start gap-xs">
+            <span class="material-symbols-outlined text-title-sm text-accent shrink-0 pt-xs" aria-hidden="true">arrow_right</span>
+            <span data-design-text-token="body-md">Generative AI (GenAI)</span>
+          </li>
+          <li class="flex items-start gap-xs">
+            <span class="material-symbols-outlined text-title-sm text-accent shrink-0 pt-xs" aria-hidden="true">arrow_right</span>
+            <span data-design-text-token="body-md">Large Language Models (LLMs)</span>
+          </li>
+          <li class="flex items-start gap-xs">
+            <span class="material-symbols-outlined text-title-sm text-accent shrink-0 pt-xs" aria-hidden="true">arrow_right</span>
+            <span data-design-text-token="body-md">AI Automation &amp; Intelligent Systems</span>
+          </li>
+          <li class="flex items-start gap-xs">
+            <span class="material-symbols-outlined text-title-sm text-accent shrink-0 pt-xs" aria-hidden="true">arrow_right</span>
+            <span data-design-text-token="body-md">Multi-Agent Systems</span>
+          </li>
+          <li class="flex items-start gap-xs">
+            <span class="material-symbols-outlined text-title-sm text-accent shrink-0 pt-xs" aria-hidden="true">arrow_right</span>
+            <span data-design-text-token="body-md">Computer Vision &amp; NLP</span>
+          </li>
+          <li class="flex items-start gap-xs">
+            <span class="material-symbols-outlined text-title-sm text-accent shrink-0 pt-xs" aria-hidden="true">arrow_right</span>
+            <span data-design-text-token="body-md">Edge AI &amp; AI-powered Apps</span>
+          </li>
+        </ul>
+
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted text-pretty">No predefined titles or categories—discover interesting ideas and find teammates genuinely interested in building them.</p>
+      </section>
+
+      <!-- Idea Submission Form -->
+      <section aria-label="Share an idea">
+        <form id="idea-form" novalidate class="rounded-md border border-border bg-surface p-xl flex flex-col gap-lg">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Name</span>
+            <input id="author-name" name="name" type="text" required autocomplete="name" placeholder="Your name" class="w-full rounded border border-border bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted transition-colors duration-state-change ease-state-change focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20">
+          </label>
+
+          <label data-component-id="input-field-textarea" data-component-type="input-field" data-component-variant="textarea" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Your Idea</span>
+            <textarea id="idea-text" name="idea" rows="4" required placeholder="Pitch an ML, Agentic AI, GenAI, LLM, Computer Vision, NLP, or Edge AI project..." class="w-full resize-none rounded border border-border bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted transition-colors duration-state-change ease-state-change focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"></textarea>
+          </label>
+
+          <div class="flex flex-wrap items-center justify-between gap-md pt-xs">
+            <div class="min-h-xl flex items-center">
+              <div id="post-confirmation" role="status" aria-live="polite" hidden data-component-id="toast-success" data-component-type="toast" data-component-variant="success" class="animate-enter inline-flex items-center gap-sm rounded-full border border-success-border bg-success-surface px-md py-xs text-success">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-success">Idea posted. Nice one.</span>
+              </div>
+            </div>
+
+            <button id="post-button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" disabled class="inline-flex items-center justify-center rounded bg-accent px-lg py-sm font-label text-label-lg text-on-accent transition-colors duration-state-change ease-state-change hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45">
+              <span data-design-text-token="label-lg">Post Idea</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Shared Idea Feed -->
+      <section aria-label="Shared ideas" class="flex flex-col gap-md">
+        <div id="idea-feed" class="flex flex-col gap-md"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" hidden class="rounded-md border border-border bg-surface p-2xl text-center flex flex-col items-center gap-xs">
+          <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Nothing here yet</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">Be the first one to drop a thought above.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Commitment Confirmation Popup -->
+    <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/25 px-lg py-xl">
+      <div id="confirm-modal-card" class="animate-enter w-full max-w-md rounded-md border border-border bg-surface p-xl flex flex-col gap-lg">
+        <!-- Step 1: Interest Confirmation -->
+        <div id="confirm-step-ask" class="flex flex-col gap-lg">
+          <div class="flex flex-col gap-sm">
+            <h2 id="confirm-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Are you actually interested in doing this project?</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">Just checking before we put this on the board—make sure it&#39;s something you&#39;d genuinely want to build with the group.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-sm pt-xs">
+            <button id="confirm-no-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center rounded border border-border bg-surface px-lg py-sm font-label text-label-lg text-on-surface transition-colors duration-state-change ease-state-change hover:border-border-hover hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Not really</span>
+            </button>
+            <button id="confirm-yes-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded bg-accent px-lg py-sm font-label text-label-lg text-on-accent transition-colors duration-state-change ease-state-change hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Yes, I&#39;m in</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Removal Warning -->
+        <div id="confirm-step-warning" hidden class="flex flex-col gap-lg">
+          <div class="flex items-start gap-md">
+            <span class="material-symbols-outlined text-title-lg text-accent shrink-0 pt-xs" aria-hidden="true">warning</span>
+            <div class="flex flex-col gap-sm">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Warning: Removal from team</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">Crazy Brains is for people ready to commit to building the final-year project together. If you aren&#39;t interested in participating, you risk being removed from the team.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-sm pt-xs">
+            <button id="warning-cancel-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center rounded border border-border bg-surface px-lg py-sm font-label text-label-lg text-on-surface transition-colors duration-state-change ease-state-change hover:border-border-hover hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </button>
+            <button id="warning-commit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded bg-accent px-lg py-sm font-label text-label-lg text-on-accent transition-colors duration-state-change ease-state-change hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">I&#39;m in, post it</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'crazybrains_ideas_v1';
+      var form = document.getElementById('idea-form');
+      var nameInput = document.getElementById('author-name');
+      var ideaInput = document.getElementById('idea-text');
+      var submitButton = document.getElementById('post-button');
+      var feedEl = document.getElementById('idea-feed');
+      var emptyStateEl = document.getElementById('empty-state');
+      var confirmationEl = document.getElementById('post-confirmation');
+      var confirmModal = document.getElementById('confirm-modal');
+      var confirmStepAsk = document.getElementById('confirm-step-ask');
+      var confirmStepWarning = document.getElementById('confirm-step-warning');
+      var confirmYesBtn = document.getElementById('confirm-yes-btn');
+      var confirmNoBtn = document.getElementById('confirm-no-btn');
+      var warningCancelBtn = document.getElementById('warning-cancel-btn');
+      var warningCommitBtn = document.getElementById('warning-commit-btn');
+
+      var isSubmitting = false;
+      var confirmationTimer = null;
+      var pendingIdea = null;
+
+      function getDefaultIdeas() {
+        var now = Date.now();
+        return [
+          {
+            id: 'seed-1',
+            author: 'Maya Chen',
+            text: 'Multi-agent research assistant that splits a complex topic across specialized LLM agents (literature scout, code reproducer, and critique agent) and compiles a verified brief.\n\nWould love 2–3 people interested in agent orchestration and evaluation.',
+            createdAt: now - 14 * 60 * 1000
+          },
+          {
+            id: 'seed-2',
+            author: 'Samira Patel',
+            text: 'Edge AI sign-language translator running quantized computer vision models directly on a Raspberry Pi or phone camera with zero cloud latency.',
+            createdAt: now - 2 * 60 * 60 * 1000
+          },
+          {
+            id: 'seed-3',
+            author: 'Leo Vance',
+            text: 'Generative AI + NLP study companion that turns recorded lab demos and messy handwritten notes into interactive synthetic practice problems.',
+            createdAt: now - 26 * 60 * 60 * 1000
+          }
+        ];
+      }
+
+      function loadIdeas() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw === null) {
+            var seeded = getDefaultIdeas();
+            saveIdeas(seeded);
+            return seeded;
+          }
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            return parsed;
+          }
+        } catch (err) {
+          // Sandboxed preview iframes may restrict localStorage
+        }
+        return getDefaultIdeas();
+      }
+
+      function saveIdeas(list) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {
+          // Ignore storage errors in opaque origins
+        }
+      }
+
+      function formatRelativeTime(timestamp) {
+        var diffSeconds = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
+        if (diffSeconds < 60) return 'Just now';
+        var diffMinutes = Math.floor(diffSeconds / 60);
+        if (diffMinutes < 60) return diffMinutes + 'm ago';
+        var diffHours = Math.floor(diffMinutes / 60);
+        if (diffHours < 24) return diffHours + 'h ago';
+        var diffDays = Math.floor(diffHours / 24);
+        if (diffDays === 1) return 'Yesterday';
+        if (diffDays < 7) return diffDays + 'd ago';
+        return new Date(timestamp).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      }
+
+      function createIdeaCard(idea, animate) {
+        var article = document.createElement('article');
+        article.setAttribute('data-component-id', 'card-elevated');
+        article.setAttribute('data-component-type', 'card');
+        article.setAttribute('data-component-variant', 'elevated');
+        article.className = 'idea-card-hover rounded-md border border-border bg-surface p-xl hover:border-border-hover' + (animate ? ' animate-enter' : '');
+
+        var header = document.createElement('header');
+        header.className = 'flex items-baseline justify-between gap-md mb-sm';
+
+        var authorEl = document.createElement('h2');
+        authorEl.setAttribute('data-design-text-token', 'title-sm');
+        authorEl.className = 'font-title text-title-sm text-on-surface';
+        authorEl.textContent = idea.author;
+
+        var timeEl = document.createElement('time');
+        timeEl.setAttribute('data-design-text-token', 'label-sm');
+        timeEl.setAttribute('datetime', new Date(idea.createdAt).toISOString());
+        timeEl.className = 'font-label text-label-sm text-on-surface-muted tabular-nums shrink-0';
+        timeEl.textContent = formatRelativeTime(idea.createdAt);
+
+        header.appendChild(authorEl);
+        header.appendChild(timeEl);
+
+        var bodyWrap = document.createElement('div');
+        var bodyEl = document.createElement('p');
+        bodyEl.setAttribute('data-design-text-token', 'body-md');
+        bodyEl.className = 'font-body text-body-md text-on-surface whitespace-pre-line text-pretty';
+        bodyEl.textContent = idea.text;
+        bodyWrap.appendChild(bodyEl);
+
+        article.appendChild(header);
+        article.appendChild(bodyWrap);
+        return article;
+      }
+
+      var ideas = loadIdeas().sort(function (a, b) {
+        return b.createdAt - a.createdAt;
+      });
+
+      function renderFeed(animateFirst) {
+        feedEl.innerHTML = '';
+        if (!ideas.length) {
+          emptyStateEl.hidden = false;
+          return;
+        }
+        emptyStateEl.hidden = true;
+        for (var i = 0; i < ideas.length; i++) {
+          feedEl.appendChild(createIdeaCard(ideas[i], animateFirst && i === 0));
+        }
+      }
+
+      function updateSubmitState() {
+        var hasName = nameInput.value.trim().length > 0;
+        var hasIdea = ideaInput.value.trim().length > 0;
+        submitButton.disabled = isSubmitting || !hasName || !hasIdea;
+      }
+
+      function autoResizeTextarea() {
+        ideaInput.style.height = 'auto';
+        ideaInput.style.height = Math.max(ideaInput.scrollHeight, 108) + 'px';
+      }
+
+      function showConfirmation() {
+        if (confirmationTimer) {
+          clearTimeout(confirmationTimer);
+        }
+        confirmationEl.hidden = false;
+        confirmationTimer = setTimeout(function () {
+          confirmationEl.hidden = true;
+        }, 3500);
+      }
+
+      function openConfirmModal(author, text) {
+        pendingIdea = { author: author, text: text };
+        confirmStepAsk.hidden = false;
+        confirmStepWarning.hidden = true;
+        confirmModal.hidden = false;
+        confirmYesBtn.focus();
+      }
+
+      function closeConfirmModal() {
+        confirmModal.hidden = true;
+        pendingIdea = null;
+      }
+
+      function commitPendingIdea() {
+        if (!pendingIdea || isSubmitting) return;
+        isSubmitting = true;
+        updateSubmitState();
+
+        var newIdea = {
+          id: 'idea-' + Date.now(),
+          author: pendingIdea.author,
+          text: pendingIdea.text,
+          createdAt: Date.now()
+        };
+
+        ideas.unshift(newIdea);
+        saveIdeas(ideas);
+        renderFeed(true);
+
+        closeConfirmModal();
+        nameInput.value = '';
+        ideaInput.value = '';
+        ideaInput.style.height = 'auto';
+        isSubmitting = false;
+        updateSubmitState();
+        showConfirmation();
+        nameInput.focus();
+      }
+
+      nameInput.addEventListener('input', updateSubmitState);
+      ideaInput.addEventListener('input', function () {
+        autoResizeTextarea();
+        updateSubmitState();
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var author = nameInput.value.trim();
+        var text = ideaInput.value.trim();
+        if (!author || !text || isSubmitting) return;
+        openConfirmModal(author, text);
+      });
+
+      confirmYesBtn.addEventListener('click', commitPendingIdea);
+      warningCommitBtn.addEventListener('click', commitPendingIdea);
+
+      confirmNoBtn.addEventListener('click', function () {
+        confirmStepAsk.hidden = true;
+        confirmStepWarning.hidden = false;
+        warningCancelBtn.focus();
+      });
+
+      warningCancelBtn.addEventListener('click', closeConfirmModal);
+
+      confirmModal.addEventListener('click', function (event) {
+        if (event.target === confirmModal) {
+          closeConfirmModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !confirmModal.hidden) {
+          closeConfirmModal();
+        }
+      });
+
+      renderFeed(false);
+      updateSubmitState();
+    })();
+  </script>
+
+
+</body></html>
